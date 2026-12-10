@@ -430,24 +430,48 @@
     /* experience: the picture follows the role being read */
     var xp = $('[data-xp]');
     if (xp) {
-      var slides = $$('[data-slide]', xp), roles = $$('[data-role]', xp), cur = 0, z = 1;
-      mm.add('(min-width: 901px)', function () {
-        xp.classList.add('is-live');
-        roles[cur].classList.add('is-active');
-        function show(i) {
-          if (i === cur) return;
-          roles[cur].classList.remove('is-active'); roles[i].classList.add('is-active');
-          var s = slides[i], dir = i > cur ? 1 : -1, media = s.firstElementChild;
-          gsap.killTweensOf([s, media]);
-          gsap.set(s, { zIndex: ++z });
-          gsap.fromTo(s, { clipPath: dir > 0 ? 'inset(100% 0% 0% 0%)' : 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.95, ease: 'power4.inOut' });
-          gsap.fromTo(media, { scale: 1.18 }, { scale: 1, duration: 1.3, ease: 'power3.out' });
-          cur = i;
-        }
-        var st = roles.map(function (r, i) {
-          return ScrollTrigger.create({ trigger: r, start: 'top 58%', end: 'bottom 58%', onToggle: function (self) { if (self.isActive) show(i); } });
+      var slides = $$('[data-slide]', xp), roles = $$('[data-role]', xp);
+      /* One pinned timeline: logo, then product, then the next role's text arrives with its logo. */
+      mm.add('(min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)', function () {
+        xp.classList.add('is-pin');
+        var list = $('.xp__list', xp);
+        var tallest = Math.max.apply(null, roles.map(function (r) { return r.firstElementChild.offsetHeight; }));
+        if (tallest > list.clientHeight) { xp.classList.remove('is-pin'); return; }
+        var navH = parseFloat(getComputedStyle(root).getPropertyValue('--nav-h')) || 68;
+        var hid = 'inset(100% 0% 0% 0%)', open = 'inset(0% 0% 0% 0%)';
+        var parts = roles.map(function (r) { return Array.prototype.slice.call(r.firstElementChild.children); });
+        $$('img', $('.xp__visual', xp)).forEach(function (im) {
+          im.loading = 'eager';
+          if (im.decode) im.decode().catch(function () {});
         });
-        return function () { xp.classList.remove('is-live'); st.forEach(function (x) { x.kill(); }); };
+        gsap.set(roles, { autoAlpha: 0 });
+        gsap.set(roles[0], { autoAlpha: 1 });
+        var tl = gsap.timeline({
+          defaults: { ease: 'power2.inOut' },
+          scrollTrigger: {
+            trigger: xp, start: 'top top+=' + (navH + 24), pin: true, scrub: 0.8, anticipatePin: 1,
+            end: function () { return '+=' + Math.round(window.innerHeight * 0.55 * (slides.length - 1)); },
+            snap: { snapTo: 'labels', duration: { min: 0.35, max: 0.6 }, delay: 0.08, ease: 'power2.inOut' },
+            onToggle: function (self) { xp.classList.toggle('is-moving', self.isActive); }
+          }
+        });
+        roles.forEach(function (r, i) {
+          var prod = slides[2 * i + 1], t = i * 2;
+          tl.addLabel('logo' + i, t)
+            .fromTo(prod, { clipPath: hid }, { clipPath: open, duration: 1 }, t)
+            .fromTo(prod.firstElementChild, { scale: 1.06 }, { scale: 1, duration: 1 }, t)
+            .addLabel('prod' + i, t + 1);
+          if (i < roles.length - 1) {
+            var next = slides[2 * i + 2];
+            tl.fromTo(next, { clipPath: hid }, { clipPath: open, duration: 1 }, t + 1)
+              .fromTo(next.firstElementChild, { scale: 1.06 }, { scale: 1, duration: 1 }, t + 1)
+              .to(r.firstElementChild, { autoAlpha: 0, y: -26, duration: 0.42 }, t + 1)
+              .set(r, { autoAlpha: 0 }, t + 1.42)
+              .set(roles[i + 1], { autoAlpha: 1 }, t + 1.36)
+              .fromTo(parts[i + 1], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.035, ease: 'power2.out' }, t + 1.36);
+          }
+        });
+        return function () { xp.classList.remove('is-pin', 'is-moving'); };
       });
     }
 
@@ -552,6 +576,35 @@
     if (curtain && !root.classList.contains('from-nav')) gsap.set(curtain, { y: 0, yPercent: 101 });
   }
 
+  /* ---------------- backgrounds: hero video and faint section pictures ---------------- */
+  function initBackgrounds() {
+    var bgs = $$('[data-bg]');
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-near'); io.unobserve(en.target); } });
+      }, { rootMargin: '60% 0px' });
+      bgs.forEach(function (b) { io.observe(b); });
+    } else { bgs.forEach(function (b) { b.classList.add('is-near'); }); }
+
+    var box = $('[data-hero-bg]'), v = box && $('video', box);
+    var conn = navigator.connection || {};
+    /* The poster stays on its own for reduced motion, Save-Data and phones. */
+    if (!v || reduced || conn.saveData || window.innerWidth < 760 || !v.canPlayType) return;
+    function start() {
+      ['webm', 'mp4'].forEach(function (t) {
+        var src = d.createElement('source');
+        src.src = v.getAttribute('data-' + t); src.type = 'video/' + t;
+        v.appendChild(src);
+      });
+      v.addEventListener('playing', function () { box.classList.add('is-playing'); }, { once: true });
+      v.load();
+      var p = v.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    var later = function () { setTimeout(start, 900); };
+    if (d.readyState === 'complete') later(); else window.addEventListener('load', later);
+  }
+
   /* ---------------- lightbox ---------------- */
   function initLightbox() {
     var dlg = $('[data-lightbox]'), btns = $$('[data-lb]');
@@ -560,7 +613,7 @@
     function show(i) {
       idx = (i + btns.length) % btns.length;
       var b = btns[idx], th = b.querySelector('img');
-      im.src = b.getAttribute('data-lb'); im.alt = th ? th.alt : '';
+      im.src = b.getAttribute('data-lb'); im.alt = th ? th.alt : (b.getAttribute('data-alt') || '');
       cap.textContent = (idx + 1) + ' / ' + btns.length + '  ' + b.getAttribute('data-cap');
     }
     btns.forEach(function (b, i) { b.addEventListener('click', function () { show(i); dlg.showModal(); if (lenis) lenis.stop(); }); });
@@ -579,6 +632,7 @@
   initNav(); initDropdowns();
   initBooking();
   initLightbox();
+  initBackgrounds();
   initHud();
   if (motion) {
     initMotion();

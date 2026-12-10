@@ -252,9 +252,9 @@ body[data-theme="light"] .btn--solid { color: #fff; }
 .role__co { font-size: clamp(30px, 4vw, 62px); letter-spacing: -0.035em; font-weight: 500; line-height: 1; }
 .role__title { font-size: clamp(17px, 1.4vw, 21px); }
 .role__title em { font-family: var(--serif); font-style: italic; color: var(--muted); font-size: 1.12em; }
-.role > ul:not(.tags) { display: grid; gap: 10px; color: var(--muted); max-width: 44em; }
-.role > ul:not(.tags) > li { padding-left: 22px; position: relative; }
-.role > ul:not(.tags) > li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--accent); }
+.role__in > ul:not(.tags) { display: grid; gap: 10px; color: var(--muted); max-width: 44em; }
+.role__in > ul:not(.tags) > li { padding-left: 22px; position: relative; }
+.role__in > ul:not(.tags) > li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: 10px; height: 1px; background: var(--accent); }
 .role__img { display: none; border-radius: 6px; overflow: hidden; position: relative; }
 .role__img img, .role__img svg { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .role__img figcaption { padding-top: 8px; color: var(--muted); }
@@ -712,3 +712,82 @@ body[data-theme="light"] .btn--solid { color: #fff; }
 @media (max-width: 640px) { .edu__dips { grid-template-columns: minmax(0, 1fr); } }
 .tl__step, .tl__side, .p-sec[id] { scroll-margin-top: calc(var(--nav-h) + 20px); }
 @media (max-width: 700px) { .aw-hero { grid-template-columns: minmax(0, 1fr); } }
+
+/* experience: the text holds still while the picture goes from logo to product */
+.role__in { display: grid; gap: 18px; }
+.xp__slide--logo { background: #06080a; display: grid; place-items: center; }
+.xp__slide--logo::after { display: none; }
+.xp__slide img.xp__logo { width: min(46%, 270px); height: auto; max-height: 150px; object-fit: contain; }
+.xp__logo { filter: brightness(0) invert(1); opacity: 0.9; }
+.xp__logo--tone { filter: grayscale(1) contrast(1.15); opacity: 0.95; }
+.role__pics { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 640px; }
+.role__pics figure { margin: 0; }
+.role__logo { background: #06080a; border: 1px solid var(--line); border-radius: 6px; display: grid; place-items: center; min-height: 150px; padding: 28px; }
+.role__logo img { width: min(60%, 210px); height: auto; max-height: 96px; object-fit: contain; }
+.role__pics .role__img { display: block; max-width: none; }
+.xp:not(.is-pin) { grid-template-columns: minmax(0, 1fr); }
+.xp:not(.is-pin) .xp__visual { display: none; }
+@media (min-width: 760px) {
+  .xp:not(.is-pin) .role__pics { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); max-width: 900px; align-items: start; }
+  .xp:not(.is-pin) .role__logo { height: 100%; }
+}
+.xp.is-pin .xp__visual { position: relative; top: auto; }
+.xp.is-pin .xp__list { position: relative; display: block; height: calc(100svh - var(--nav-h) - 48px); max-height: 760px; }
+.xp.is-pin .role { position: absolute; inset: 0; display: grid; align-content: center; padding-block: 0; border: 0; visibility: hidden; }
+.xp.is-pin .role:first-child { visibility: visible; }
+.xp.is-pin .role__pics { display: none; }
+.xp.is-pin .xp__slide { clip-path: inset(100% 0 0 0); }
+.xp.is-pin .xp__slide:first-child { clip-path: inset(0 0 0 0); }
+.xp.is-moving .xp__slide { will-change: clip-path; }
+.xp.is-moving .role__in { will-change: transform, opacity; }
+
+/* a degree line that opens its diploma in the picture viewer */
+.dip { display: inline; text-align: left; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 5px; transition: text-decoration-color 0.25s, color 0.25s; }
+.dip:hover, .dip:focus-visible { text-decoration-color: var(--accent); }
+.dip__hint { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; color: var(--accent); white-space: nowrap; vertical-align: middle; }
+.dip--solo { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); }
+
+/* depth behind the dark pages: a slow sky in the hero, faint pictures behind three sections */
+.hero { isolation: isolate; }
+.hero__bg { position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; overflow: hidden; pointer-events: none; background: #0b0e11; }
+.hero__bg img, .hero__bg video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.5) contrast(1.05); opacity: 0.36; transition: opacity 1.6s ease; }
+.hero__bg video { opacity: 0; }
+.hero__bg.is-playing video { opacity: 0.36; }
+.hero__bg.is-playing img { opacity: 0; }
+.hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 14, 17, 0.7) 0%, rgba(11, 14, 17, 0.3) 38%, rgba(11, 14, 17, 0.72) 78%, #0b0e11 100%); }
+.sec-bg { position: relative; isolation: isolate; }
+.sec-bg::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; pointer-events: none; background: center / cover no-repeat; opacity: 0; filter: grayscale(1) blur(3px); transition: opacity 1.6s ease;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+.sec-bg.is-near::before { opacity: 0.1; }
+.sec-bg--about.is-near::before { background-image: url(../img/prod-skyryse-cockpit-960.webp); }
+.sec-bg--work.is-near::before { background-image: url(../img/co-archer-960.webp); inset: 0; }
+.sec-bg--book.is-near::before { background-image: url(../img/prod-skyryse-hangar-960.webp); }
+
+/* booking card header: wraps onto a second row instead of colliding */
+.book__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.book__who { flex: 1 1 auto; min-width: 0; }
+.book__who b, .book__who small { white-space: nowrap; }
+.book__mid { flex: 0 1 auto; min-width: 0; }
+.book__mid .clock { flex-wrap: wrap; row-gap: 2px; }
+.book__right { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; }
+.book__status { white-space: nowrap; }
+@media (max-width: 760px) { .book__status span { display: inline; } }
+
+/* top bar: nothing wraps or squeezes; items drop out in order as the bar narrows */
+.nav > *, .nav__right > *, .nav__links > * { flex-shrink: 0; }
+.nav .btn, .nav__brand, .nav__links > a, .nav .dd__btn { white-space: nowrap; }
+@media (max-width: 1290px) { .nav .clock { display: none; } }
+@media (max-width: 1060px) { .nav__social { display: none; } }
+
+/* scrollbars match the dark theme everywhere, including the light sections */
+:root { color-scheme: dark; }
+@supports not selector(::-webkit-scrollbar) {
+  html, .nav__links, .lb, .strip { scrollbar-width: thin; scrollbar-color: #4a4d50 #07090b; }
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #07090b; }
+::-webkit-scrollbar-thumb { background: #4a4d50; border-radius: 8px; border: 1px solid #07090b; }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: #f2a93b; }
+::-webkit-scrollbar-corner { background: #07090b; }
+/* pinned experience: a landscape panel, so the aircraft are not cropped to a tall strip */
+.xp.is-pin .xp__visual { height: auto; max-height: none; aspect-ratio: 5 / 4; align-self: center; }
