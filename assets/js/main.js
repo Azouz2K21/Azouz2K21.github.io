@@ -431,47 +431,63 @@
     var xp = $('[data-xp]');
     if (xp) {
       var slides = $$('[data-slide]', xp), roles = $$('[data-role]', xp);
-      /* One pinned timeline: logo, then product, then the next role's text arrives with its logo. */
+      /* One pinned timeline. Each step is one group: the picture wipes, and the words, the caption and
+         the counter change at the middle of that wipe. When the scroll stops it settles on a state. */
       mm.add('(min-width: 901px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)', function () {
         xp.classList.add('is-pin');
-        var list = $('.xp__list', xp);
+        var list = $('.xp__list', xp), metas = $$('[data-meta]', xp);
         var tallest = Math.max.apply(null, roles.map(function (r) { return r.firstElementChild.offsetHeight; }));
         if (tallest > list.clientHeight) { xp.classList.remove('is-pin'); return; }
         var navH = parseFloat(getComputedStyle(root).getPropertyValue('--nav-h')) || 68;
-        var hid = 'inset(100% 0% 0% 0%)', open = 'inset(0% 0% 0% 0%)';
+        var hid = 'inset(100% 0% 0% 0%)', open = 'inset(0% 0% 0% 0%)', E = 'power2.inOut';
         var parts = roles.map(function (r) { return Array.prototype.slice.call(r.firstElementChild.children); });
+        var steps = slides.length - 1, timer = 0;
         $$('img', $('.xp__visual', xp)).forEach(function (im) {
           im.loading = 'eager';
           if (im.decode) im.decode().catch(function () {});
         });
         gsap.set(roles, { autoAlpha: 0 });
         gsap.set(roles[0], { autoAlpha: 1 });
+        gsap.set(metas, { autoAlpha: 0 });
+        gsap.set(metas[0], { autoAlpha: 1 });
+
+        function settle(self) {
+          if (!self.isActive) return;
+          var at = self.progress * steps, near = Math.round(at), off = at - near;
+          /* go on in the direction of travel once the scroll has clearly left a state */
+          var k = Math.abs(off) < 0.08 ? near : (self.direction > 0 ? Math.ceil(at) : Math.floor(at));
+          var y = self.start + (k / steps) * (self.end - self.start);
+          if (Math.abs(y - self.scroll()) < 2) return;
+          if (lenis) lenis.scrollTo(y, { duration: 0.45, easing: function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; } });
+          else window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+
         var tl = gsap.timeline({
-          defaults: { ease: 'power2.inOut' },
+          defaults: { ease: E },
           scrollTrigger: {
-            trigger: xp, start: 'top top+=' + (navH + 24), pin: true, scrub: 0.8, anticipatePin: 1,
-            end: function () { return '+=' + Math.round(window.innerHeight * 0.55 * (slides.length - 1)); },
-            snap: { snapTo: 'labels', duration: { min: 0.35, max: 0.6 }, delay: 0.08, ease: 'power2.inOut' },
-            onToggle: function (self) { xp.classList.toggle('is-moving', self.isActive); }
+            trigger: xp, start: 'top top+=' + (navH + 24), pin: true, scrub: 0.5, anticipatePin: 1,
+            end: function () { return '+=' + Math.round(window.innerHeight * 0.55 * steps); },
+            onUpdate: function (self) { clearTimeout(timer); timer = setTimeout(function () { settle(self); }, 130); },
+            onToggle: function (self) { xp.classList.toggle('is-moving', self.isActive); if (!self.isActive) clearTimeout(timer); }
           }
         });
-        roles.forEach(function (r, i) {
-          var prod = slides[2 * i + 1], t = i * 2;
-          tl.addLabel('logo' + i, t)
-            .fromTo(prod, { clipPath: hid }, { clipPath: open, duration: 1 }, t)
-            .fromTo(prod.firstElementChild, { scale: 1.06 }, { scale: 1, duration: 1 }, t)
-            .addLabel('prod' + i, t + 1);
-          if (i < roles.length - 1) {
-            var next = slides[2 * i + 2];
-            tl.fromTo(next, { clipPath: hid }, { clipPath: open, duration: 1 }, t + 1)
-              .fromTo(next.firstElementChild, { scale: 1.06 }, { scale: 1, duration: 1 }, t + 1)
-              .to(r.firstElementChild, { autoAlpha: 0, y: -26, duration: 0.42 }, t + 1)
-              .set(r, { autoAlpha: 0 }, t + 1.42)
-              .set(roles[i + 1], { autoAlpha: 1 }, t + 1.36)
-              .fromTo(parts[i + 1], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.035, ease: 'power2.out' }, t + 1.36);
+        for (var k = 1; k <= steps; k++) {
+          var t = k - 1, s = slides[k], media = s.firstElementChild;
+          tl.addLabel('s' + (k - 1), t)
+            .fromTo(s, { clipPath: hid }, { clipPath: open, duration: 0.6 }, t + 0.2)
+            .fromTo(media, { scale: 1.06 }, { scale: 1, duration: 0.6 }, t + 0.2)
+            .set(metas[k - 1], { autoAlpha: 0 }, t + 0.5)
+            .set(metas[k], { autoAlpha: 1 }, t + 0.5);
+          if (k % 2 === 0) {                       /* a new role: its words change with its logo */
+            var from = roles[k / 2 - 1], to = roles[k / 2];
+            tl.to(from.firstElementChild, { autoAlpha: 0, y: -22, duration: 0.28, ease: 'power2.in' }, t + 0.2)
+              .set(from, { autoAlpha: 0 }, t + 0.5)
+              .set(to, { autoAlpha: 1 }, t + 0.5)
+              .fromTo(parts[k / 2], { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.22, stagger: 0.02, ease: 'power2.out' }, t + 0.5);
           }
-        });
-        return function () { xp.classList.remove('is-pin', 'is-moving'); };
+        }
+        tl.addLabel('s' + steps, steps);
+        return function () { clearTimeout(timer); xp.classList.remove('is-pin', 'is-moving'); };
       });
     }
 
@@ -503,19 +519,6 @@
           if (el) gsap.fromTo(el, { xPercent: -5 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: m, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
         });
         return function () { gsap.set(track, { clearProps: 'transform' }); };
-      });
-    }
-
-    /* photo strip drifts sideways as the page moves */
-    var strip = $('[data-strip]');
-    if (strip) {
-      mm.add('(min-width: 901px)', function () {
-        var extra = function () { return Math.max(0, strip.scrollWidth - window.innerWidth); };
-        if (extra() < 40) return;
-        strip.classList.add('is-drift'); strip.removeAttribute('tabindex');
-        gsap.fromTo(strip, { x: 0 }, { x: function () { return -extra(); }, ease: 'none',
-          scrollTrigger: { trigger: strip, start: 'top 85%', end: 'bottom 15%', scrub: true, invalidateOnRefresh: true } });
-        return function () { strip.classList.remove('is-drift'); strip.setAttribute('tabindex', '0'); gsap.set(strip, { clearProps: 'transform' }); };
       });
     }
 

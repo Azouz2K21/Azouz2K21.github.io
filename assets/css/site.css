@@ -791,3 +791,36 @@ body[data-theme="light"] .btn--solid { color: #fff; }
 ::-webkit-scrollbar-corner { background: #07090b; }
 /* pinned experience: a landscape panel, so the aircraft are not cropped to a tall strip */
 .xp.is-pin .xp__visual { height: auto; max-height: none; aspect-ratio: 5 / 4; align-self: center; }
+
+/* beyond: a plain grid of photos, each fully visible, each opening in the picture viewer */
+.shots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 26px); margin-bottom: clamp(40px, 6vw, 90px); }
+.shots .shot { display: grid; gap: 12px; align-content: start; margin: 0; }
+.shots .shot--land { grid-column: span 6; }
+.shots .shot--port { grid-column: span 4; }
+.shots .shot__img { display: block; width: 100%; height: auto; padding: 0; border-radius: 6px; overflow: hidden; background: var(--panel); cursor: zoom-in; }
+.shots .shot--land .shot__img { aspect-ratio: 4 / 3; }
+.shots .shot--port .shot__img { aspect-ratio: 3 / 4; }
+.shots .shot__img img { width: 100%; height: 100%; object-fit: cover; opacity: 1; transition: transform 1.2s var(--ease); }
+.shots .shot__img:hover img, .shots .shot__img:focus-visible img { transform: scale(1.03); }
+.shots .shot figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.shots .shot figcaption b { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 26px; }
+@media (max-width: 900px) {
+  .shots { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .shots .shot--land { grid-column: 1 / -1; }
+  .shots .shot--port { grid-column: span 1; }
+  .shots .shot--port:last-child { grid-column: 1 / -1; max-width: 62%; justify-self: center; }
+}
+@media (max-width: 560px) {
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .shots .shot--port, .shots .shot--port:last-child { grid-column: 1 / -1; max-width: none; }
+  .shots .shot--port .shot__img { max-height: 76svh; }
+}
+
+/* pinned experience: one counter and caption above the pictures, switched at the middle of a wipe */
+.xp__meta { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.xp__m { position: absolute; inset: 0; visibility: hidden; }
+.xp__m.is-active { visibility: visible; }
+.xp__m .xp__cap a { pointer-events: auto; }
+.xp__slide--paper { background: #06080a; padding: 11% 5% 15%; }
+.xp__slide--paper::after { display: none; }
+.xp__slide--paper svg { border-radius: 3px; }
