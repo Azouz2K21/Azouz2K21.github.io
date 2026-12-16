@@ -550,5 +550,31 @@
    1024
   ],
   "anim": "is-stuck-anim.gif"
+ },
+ "is-dashboard": {
+  "w": 1920,
+  "h": 1080,
+  "widths": [
+   480,
+   960,
+   1600
+  ]
+ },
+ "is-swap-layout": {
+  "w": 1170,
+  "h": 468,
+  "widths": [
+   480,
+   960,
+   1170
+  ]
+ },
+ "is-swap-anim": {
+  "w": 960,
+  "h": 544,
+  "widths": [
+   960
+  ],
+  "anim": "is-swap-anim.gif"
  }
 }
