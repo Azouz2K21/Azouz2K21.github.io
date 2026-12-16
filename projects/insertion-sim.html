@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insertion Sim | Mohamed Azouz</title>
+<meta name="description" content="A simulation test bench for a robot arm that pushes a plug into a moving socket. The robot software, written in Rust, runs unchanged against MuJoCo physics and simulated hardware, and every run is deterministic, recorded and checked automatically in CI.">
+<meta name="author" content="Mohamed Azouz">
+<meta name="theme-color" content="#0b0e11">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Insertion Sim | Mohamed Azouz">
+<meta property="og:description" content="A simulation test bench for a robot arm that pushes a plug into a moving socket. The robot software, written in Rust, runs unchanged against MuJoCo physics and simulated hardware, and every run is deterministic, recorded and checked automatically in CI.">
+<meta property="og:image" content="https://azouz2k21.github.io/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>
+(function(){var d=document.documentElement,c=d.classList;c.remove('no-js');c.add('js');
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(!rm)c.add('motion');
+try{if(sessionStorage.getItem('nav')){sessionStorage.removeItem('nav');if(!rm)c.add('from-nav');}
+else if(!sessionStorage.getItem('seen')&&!rm&&false)c.add('show-preloader');
+sessionStorage.setItem('seen','1');}catch(x){}
+setTimeout(function(){if(!window.__siteReady){c.remove('motion','show-preloader','from-nav');}},4500);})();
+</script>
+</head>
+<body data-page="project">
+<a class="skip" href="#main">Skip to content</a>
+<div class="preloader" aria-hidden="true"><div class="preloader__inner">
+  <div class="preloader__name">Mohamed Azouz</div>
+  <div class="preloader__bar"><i></i></div>
+  <div class="preloader__row mono"><span>Built-in test</span><span class="preloader__count">000</span></div>
+</div></div>
+<div class="curtain" aria-hidden="true"><span class="curtain__label">Mohamed Azouz</span></div>
+<div class="cursor" aria-hidden="true"><div class="cursor__ring"><span class="cursor__label">View</span></div><div class="cursor__dot"></div></div>
+<header class="nav" data-nav>
+  <a class="brand" href="../index.html" aria-label="Mohamed Azouz, home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".55"/><path d="M3.5 19.5 28.5 12.5" stroke="currentColor" stroke-width="1.2"/><path d="M9 16h5l2 2.4 2-2.4h5" fill="none" stroke="#f2a93b" stroke-width="1.8"/></svg><span>Mohamed Azouz</span></a>
+  <nav class="nav__links" id="menu" aria-label="Main" data-lenis-prevent><div class="dd" data-dd><button class="dd__btn is-current" type="button" aria-expanded="false" aria-controls="dd-projects" data-dd-btn data-spy="work roots">Projects<svg class="dd__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="dd__panel dd__panel--projects" id="dd-projects"><div class="dd__group"><p class="mono">Flight software and simulation</p><a href="../projects/azos.html">AZOS</a><a href="../projects/insertion-sim.html" aria-current="page">Insertion Sim</a><a href="../projects/pitch-axis.html">Pitch-axis stability augmentation</a></div><div class="dd__group"><p class="mono">Machine learning and data</p><a href="../projects/ev-sim2real.html">EV Sim-to-Real</a><a href="../projects/action-recognition.html">Action recognition</a></div><div class="dd__group"><p class="mono">Engineering roots</p><a href="../projects/cabin-air-research.html">Cabin air research</a><a href="../projects/combustion-research.html">Combustion research</a><a href="../projects/hyperloop-braking.html">Hyperloop pod braking</a></div><div class="dd__foot"><a href="../projects/index.html">All projects</a></div></div></div><div class="dd" data-dd><button class="dd__btn" type="button" aria-expanded="false" aria-controls="dd-experience" data-dd-btn data-spy="experience">Experience<svg class="dd__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button><div class="dd__panel dd__panel--experience" id="dd-experience"><div class="dd__group"><p class="mono">Roles</p><a href="../experience/archer.html">Archer<small>Senior Software Engineer · May 2026 to now</small></a><a href="../experience/skyryse.html">Skyryse<small>Software Engineer · Dec 2024 to May 2026</small></a><a href="../experience/amazon-prime-air.html">Amazon Prime Air<small>Software Engineer · Mar to Nov 2024</small></a><a href="../experience/safran.html">Safran Electronics &amp; Defense<small>Software Engineer · Jan 2022 to Feb 2024</small></a></div><div class="dd__group"><p class="mono">Research</p><a href="../projects/cabin-air-research.html">Cabin air research with Bombardier<small>Research · Aug 2020 to Aug 2021</small></a><a href="../projects/combustion-research.html">Combustion research<small>Research · Sep 2019 to Sep 2020</small></a></div><div class="dd__foot"><a href="../index.html#experience">Experience timeline</a></div></div></div><a href="../index.html#recognition" data-spy="recognition">Recognition</a><a href="../index.html#beyond" data-spy="beyond">Beyond</a><a href="../index.html#contact" data-spy="contact">Contact</a><a class="only-mobile" href="../index.html#book">Book 30 min</a><div class="menu__social only-mobile"><a class="ico ico--text" href="https://www.linkedin.com/in/mohazouz" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span>LinkedIn</span></a><a class="ico ico--text" href="https://github.com/Azouz2K21" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c-1.3 0-2.5.2-3.5.6L5.6 2.6l.3 3.3a6.6 6.6 0 0 0-1.7 4.5c0 4 3 6 7.8 6s7.8-2 7.8-6a6.6 6.6 0 0 0-1.7-4.5l.3-3.3-2.9 1.2c-1-.4-2.2-.6-3.5-.6z"/><path d="M9.5 16.3V21M14.5 16.3V21M9.5 19c-2.5.8-3.3-.6-4.5-1.5"/></svg><span>GitHub</span></a></div></nav>
+  <div class="nav__right">
+    <span class="clock mono" data-clock data-state="out"><i class="clock__dot" aria-hidden="true"></i><span data-clock-text>San Jose, CA</span><span class="clock__hint" data-clock-hint></span></span>
+    <span class="nav__social"><a class="ico" href="https://www.linkedin.com/in/mohazouz" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg></a><a class="ico" href="https://github.com/Azouz2K21" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c-1.3 0-2.5.2-3.5.6L5.6 2.6l.3 3.3a6.6 6.6 0 0 0-1.7 4.5c0 4 3 6 7.8 6s7.8-2 7.8-6a6.6 6.6 0 0 0-1.7-4.5l.3-3.3-2.9 1.2c-1-.4-2.2-.6-3.5-.6z"/><path d="M9.5 16.3V21M14.5 16.3V21M9.5 19c-2.5.8-3.3-.6-4.5-1.5"/></svg></a></span>
+    <a class="btn" href="../index.html#book" data-spy="book">Book 30 min <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu" data-menu><span></span></button>
+  </div>
+  <i class="nav__progress" data-progress aria-hidden="true"></i>
+</header>
+<main id="main">
+<header class="p-hero wrap">
+  <a class="back mono" href="index.html"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> All projects</a>
+  <p class="eyebrow mono">02 / 08 · Robot simulation test bench</p>
+  <h1 class="p-title" data-split>Insertion Sim</h1>
+  <p class="lede" style="font-size:clamp(20px,2.2vw,32px);color:var(--fg);max-width:30em" data-reveal>Robot software tested against simulated hardware: fast, repeatable, and with the failures injected on purpose.</p>
+  <dl class="p-meta" data-reveal><div><dt class="mono">Type</dt><dd>Personal project, December 2026</dd></div><div><dt class="mono">Built with</dt><dd>Rust (tokio, tonic gRPC), MuJoCo through Rust FFI, Python tools, MCAP telemetry</dd></div><div><dt class="mono">Runs on</dt><dd>Linux and Windows, tested in CI with cargo and Bazel</dd></div><div><dt class="mono">Source</dt><dd>Private repository, shared on request</dd></div></dl>
+</header>
+<figure class="p-cover" data-cover><img src="../assets/img/is-cell-960.webp" srcset="../assets/img/is-cell-480.webp 480w, ../assets/img/is-cell-960.webp 960w, ../assets/img/is-cell-1600.webp 1600w" sizes="100vw" width="1600" height="1000" alt="A six-joint robot arm holding a blue payload that slides into the rails of a socket" fetchpriority="high" decoding="async" ><figcaption class="mono">The simulated cell four seconds into an insertion: the payload is 119 mm into the socket&#x27;s rails.</figcaption></figure>
+<div class="wrap">
+<section class="p-sec" aria-labelledby="s0">
+  <div class="p-sec__label"><p class="mono muted">01 · The problem</p><h2 class="h3" id="s0">Testing on a real robot is slow and risky</h2></div>
+  <div class="prose"><div class="prose" data-reveal>
+<p>A robot arm has to push a plug into a socket that keeps moving, the way a target moves when it breathes, without ever pushing harder than 136 N. Testing every software change on hardware is slow and risky, and the rare failures are the hardest ones to reproduce.</p>
+<p>So I built a test bench where the robot software runs unchanged against simulated hardware, thousands of times, with faults injected on purpose and every result checked automatically.</p>
+</div></div>
+</section>
+<section class="p-sec" aria-labelledby="s1">
+  <div class="p-sec__label"><p class="mono muted">02 · How it works</p><h2 class="h3" id="s1">Two programs and one clock</h2></div>
+  <div class="prose"><div class="prose" data-reveal>
+<ul>
+<li><strong>The robot program</strong> (Rust, tokio) runs the insertion: approach, align, push with force control, then hold. It reaches hardware only through a hardware abstraction layer, the same interface a real driver would give it.</li>
+<li><strong>The simulator</strong> plays the hardware: MuJoCo physics called from Rust, plus models of the encoders, the motor drives with their torque limits, the wrist force sensor and the camera that tracks the socket.</li>
+<li><strong>Lockstep over gRPC.</strong> Every 2 ms the robot sends one command and the simulator answers with one frame of sensor data. The simulator owns the clock, so each run is repeatable and about ten times faster than real time.</li>
+<li><strong>Motion.</strong> Each cycle the robot turns the wanted motion of the plug tip into six joint speeds with the arm's Jacobian, and each simulated drive runs its own speed loop.</li>
+</ul>
+</div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-replay-1024.webp" data-cap="One insertion: the simulated cell beside its telemetry, with the push force against its limit, the depth to the seat, the tracking error and the controller state." aria-label="Enlarge picture: A robot arm inserting a payload beside charts of force, depth, tracking error and controller state"><img src="../assets/img/is-replay-1024.webp" srcset="../assets/img/is-replay-480.webp 480w, ../assets/img/is-replay-1024.webp 1024w" sizes="(max-width: 820px) 100vw, 60vw" width="1024" height="416" alt="A robot arm inserting a payload beside charts of force, depth, tracking error and controller state" loading="lazy" decoding="async" ></button><figcaption class="mono">One insertion: the simulated cell beside its telemetry, with the push force against its limit, the depth to the seat, the tracking error and the controller state.</figcaption></figure></div>
+</section>
+<section class="p-sec" aria-labelledby="s2">
+  <div class="p-sec__label"><p class="mono muted">03 · Faults and checks</p><h2 class="h3" id="s2">Six faults, and every one must end safely</h2></div>
+  <div class="prose"><div class="prose" data-reveal>
+<ul>
+<li><strong>Injected faults:</strong> an encoder dropout, a stuck joint, a force-sensor bias, a latency spike, a motor torque limit and lost messages. The robot has to detect each one, name it and stop in a safe state.</li>
+<li><strong>Scenarios</strong> are small text files with the faults, the random ranges and the pass criteria. Each one runs with 200 random seeds.</li>
+<li><strong>Determinism.</strong> Every run is hashed message by message in simulated-time order. Every scenario runs twice in CI and a mismatch fails the build. Linux and Windows results are compared within stated tolerances.</li>
+<li><strong>Field failures.</strong> A failure logged by the robot becomes a scenario, the simulator reproduces it, and once it is fixed it stays as a regression test.</li>
+</ul>
+</div></div>
+</section>
+<section class="p-sec" aria-labelledby="s3">
+  <div class="p-sec__label"><p class="mono muted">04 · Results</p><h2 class="h3" id="s3">2,000 runs, all passing</h2></div>
+  <div class="prose"><div class="kpis" data-reveal><div class="kpi"><b>2,000 / 2,000</b><span>runs pass: 10 scenarios, 200 seeds each</span></div><div class="kpi"><b>0.11 mm</b><span>median final position error over 200 nominal insertions</span></div><div class="kpi"><b>0 to 50 ms</b><span>median time to detect each of the six faults</span></div><div class="kpi"><b>9.8×</b><span>faster than real time per run</span></div></div><div class="table-scroll" data-reveal><table class="table"><thead><tr><th scope="col">Nominal insertion, 200 seeds</th><th scope="col">Median</th><th scope="col">p95</th><th scope="col">Max</th><th scope="col">Limit</th></tr></thead><tbody><tr><td>Peak push (N)</td><td>41.0</td><td>49.9</td><td>54.9</td><td>136</td></tr><tr><td>Insertion time (s)</td><td>4.67</td><td>4.74</td><td>4.76</td><td>7.5</td></tr><tr><td>Final position error (mm)</td><td>0.11</td><td>0.29</td><td>0.43</td><td>0.5</td></tr><tr><td>Misalignment (deg)</td><td>0.007</td><td>0.018</td><td>0.023</td><td>1</td></tr><tr><td>Tracking error RMS (mm)</td><td>0.17</td><td>0.19</td><td>0.21</td><td>1</td></tr><tr><td>Pull on the seated plug (N)</td><td>4.1</td><td>7.9</td><td>9.9</td><td>15</td></tr></tbody></table></div><div class="prose" data-reveal>
+<ul>
+<li>CI on every push takes about two and a half minutes on Linux and Windows, and the full 2,000-run sweep runs every night.</li>
+<li>Two runs of the same scenario are identical bit for bit on the same build and platform. Between Linux and Windows the largest difference in any metric is 0.00001 mm.</li>
+</ul>
+</div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-sweep-1200.webp" data-cap="Every run of the sweep as a dot, with each limit in red. The fault runs end far from the seat on purpose: they stop safely before seating." aria-label="Enlarge picture: Six scatter charts of push, insertion time, position error, misalignment and tracking error for ten scenarios, all under their limits"><img src="../assets/img/is-sweep-960.webp" srcset="../assets/img/is-sweep-480.webp 480w, ../assets/img/is-sweep-960.webp 960w, ../assets/img/is-sweep-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 60vw" width="1200" height="600" alt="Six scatter charts of push, insertion time, position error, misalignment and tracking error for ten scenarios, all under their limits" loading="lazy" decoding="async" ></button><figcaption class="mono">Every run of the sweep as a dot, with each limit in red. The fault runs end far from the seat on purpose: they stop safely before seating.</figcaption></figure></div>
+</section>
+<section class="p-sec" aria-labelledby="s4">
+  <div class="p-sec__label"><p class="mono muted">05 · Bugs found</p><h2 class="h3" id="s4">Including one in the simulator itself</h2></div>
+  <div class="prose"><div class="prose" data-reveal>
+<ul>
+<li><strong>The wrist sensor could not feel the connector.</strong> After seating, the plug was being pulled back out with up to 21.9 N, while the robot's force sensor read zero. I traced it to how the simulator applied the connector's force: MuJoCo's force sensors do not see forces applied in joint space. Applied as a body force, the pull fell to 9.9 N at worst, and a new pass criterion and a regression scenario keep it there.</li>
+<li><strong>A safe stop that was not safe.</strong> Stopping inside a socket that keeps moving loaded the rails to 168 N. A healthy arm now pulls out riding the socket; an impaired one backs off until unloaded and holds still.</li>
+<li><strong>A jam reproduced from a log.</strong> A robot log of a jammed insertion became a scenario that jammed 8 times out of 8. With the fix it seats 8 times out of 8, and the scenario stays in CI.</li>
+</ul>
+</div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-seated-pull-1116.webp" data-cap="Before and after the sensor fix: the true force on the plug, what the wrist sensor felt, and the plug&#x27;s speed and position against the seat." aria-label="Enlarge picture: Line charts comparing force, sensor reading, speed and depth before and after the fix"><img src="../assets/img/is-seated-pull-1116.webp" srcset="../assets/img/is-seated-pull-480.webp 480w, ../assets/img/is-seated-pull-1116.webp 1116w" sizes="(max-width: 820px) 100vw, 60vw" width="1116" height="720" alt="Line charts comparing force, sensor reading, speed and depth before and after the fix" loading="lazy" decoding="async" ></button><figcaption class="mono">Before and after the sensor fix: the true force on the plug, what the wrist sensor felt, and the plug&#x27;s speed and position against the seat.</figcaption></figure></div>
+</section>
+<section class="p-sec" aria-labelledby="s5">
+  <div class="p-sec__label"><p class="mono muted">06 · Limits</p><h2 class="h3" id="s5">What it does not show</h2></div>
+  <div class="prose"><div class="prose" data-reveal>
+<ul>
+<li>The model is not validated against a real robot: friction, contact stiffness and sensor noise are assumptions, varied between runs.</li>
+<li>Lockstep hides real timing jitter; delays are modelled as faults instead.</li>
+<li>gRPC carries the same contents as a real fieldbus, but not its timing or protocol.</li>
+<li>An arm that stops impaired or braked inside the moving socket still sees high side loads. A compliant safe stop is the next step.</li>
+</ul>
+</div></div>
+</section>
+<section aria-labelledby="gal" style="border-top:1px solid var(--line);padding-top:clamp(50px,7vw,110px)"><div class="section-head" style="margin:0"><p class="eyebrow mono">Gallery</p><h2 class="h2" id="gal" data-split>In <span class="serif">pictures.</span></h2></div><div class="gallery"><figure class="fig wide" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-joints-1600.webp" data-cap="The six joints of the arm, each with the axis it turns about." aria-label="Enlarge picture: A robot arm with its six joints marked by yellow dots and red arrows for their axes"><img src="../assets/img/is-joints-960.webp" srcset="../assets/img/is-joints-480.webp 480w, ../assets/img/is-joints-960.webp 960w, ../assets/img/is-joints-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1800" height="810" alt="A robot arm with its six joints marked by yellow dots and red arrows for their axes" loading="lazy" decoding="async" ></button><figcaption class="mono">The six joints of the arm, each with the axis it turns about.</figcaption></figure><figure class="fig wide" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-stuck-1024.webp" data-cap="A stuck elbow joint at 3 s: the robot names the fault, backs out until the force is gone and holds still." aria-label="Enlarge picture: A robot arm stopped beside charts ending in a red safe-stop band"><img src="../assets/img/is-stuck-1024.webp" srcset="../assets/img/is-stuck-480.webp 480w, ../assets/img/is-stuck-1024.webp 1024w" sizes="(max-width: 820px) 100vw, 60vw" width="1024" height="416" alt="A robot arm stopped beside charts ending in a red safe-stop band" loading="lazy" decoding="async" ></button><figcaption class="mono">A stuck elbow joint at 3 s: the robot names the fault, backs out until the force is gone and holds still.</figcaption></figure><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-rail-jam-880.webp" data-cap="The jam from a robot log: the logged run, the reproduction and the fix." aria-label="Enlarge picture: Charts of push force and side load for the logged run, the reproduction and the fixed run"><img src="../assets/img/is-rail-jam-880.webp" srcset="../assets/img/is-rail-jam-480.webp 480w, ../assets/img/is-rail-jam-880.webp 880w" sizes="(max-width: 820px) 100vw, 60vw" width="880" height="825" alt="Charts of push force and side load for the logged run, the reproduction and the fixed run" loading="lazy" decoding="async" ></button><figcaption class="mono">The jam from a robot log: the logged run, the reproduction and the fix.</figcaption></figure><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-report-1172.webp" data-cap="The sweep report: every scenario passes." aria-label="Enlarge picture: A test report table with ten scenarios, each marked pass"><img src="../assets/img/is-report-960.webp" srcset="../assets/img/is-report-480.webp 480w, ../assets/img/is-report-960.webp 960w, ../assets/img/is-report-1172.webp 1172w" sizes="(max-width: 820px) 100vw, 60vw" width="1172" height="530" alt="A test report table with ten scenarios, each marked pass" loading="lazy" decoding="async" ></button><figcaption class="mono">The sweep report: every scenario passes.</figcaption></figure></div></section>
+</div>
+<nav class="pn wrap" aria-label="More projects">
+  <a class="pn__a" href="azos.html" data-cursor="view"><span class="mono muted">Previous project</span><span class="pn__t"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> AZOS</span></a>
+  <a class="pn__a pn__a--next" href="ev-sim2real.html" data-cursor="view"><span class="mono muted">Next project</span><span class="pn__t">EV Sim-to-Real <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span></a>
+</nav>
+</main>
+<dialog class="lb" data-lightbox aria-label="Picture viewer"><button class="lb__close" type="button" data-lb-close>Close</button><div class="lb__stage"><img alt="" data-lb-img></div><div class="lb__bar"><p data-lb-cap></p><div class="lb__btns"><button type="button" data-lb-prev aria-label="Previous picture">Prev</button><button type="button" data-lb-next aria-label="Next picture">Next</button></div></div></dialog>
+<footer class="contact wrap" id="contact">
+  <div class="section-head">
+    <p class="eyebrow mono">Contact</p>
+    <h2 class="h2" data-split>Have a hard real-time problem? <span class="serif">Let's talk.</span></h2>
+  </div>
+  <a class="contact__mail" href="mailto:mohamed.azouz@torontomu.ca" data-reveal>mohamed.azouz@torontomu.ca</a>
+  <div class="contact__grid">
+    <div data-reveal><h3 class="mono">Elsewhere</h3><ul>
+      <li><a class="ico ico--text" href="https://www.linkedin.com/in/mohazouz" target="_blank" rel="noopener" aria-label="LinkedIn profile (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg><span>LinkedIn</span></a></li>
+      <li><a class="ico ico--text" href="https://github.com/Azouz2K21" target="_blank" rel="noopener" aria-label="GitHub profile (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c-1.3 0-2.5.2-3.5.6L5.6 2.6l.3 3.3a6.6 6.6 0 0 0-1.7 4.5c0 4 3 6 7.8 6s7.8-2 7.8-6a6.6 6.6 0 0 0-1.7-4.5l.3-3.3-2.9 1.2c-1-.4-2.2-.6-3.5-.6z"/><path d="M9.5 16.3V21M14.5 16.3V21M9.5 19c-2.5.8-3.3-.6-4.5-1.5"/></svg><span>GitHub</span></a></li>
+      <li><a class="link" href="mailto:mohamed.azouz@torontomu.ca">Email <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li></ul></div>
+    <div data-reveal><h3 class="mono">Résumé</h3><ul>
+      <li><a class="link" href="../assets/doc/Mohamed_Azouz_Resume.pdf" download>Download PDF <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li></ul></div>
+    <div data-reveal><h3 class="mono">Meet</h3><ul>
+      <li><a class="link" href="../index.html#book">Book a 30-minute call <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></li></ul></div>
+    <div data-reveal><h3 class="mono">Local time</h3><ul><li><span class="clock mono" data-clock data-state="out"><i class="clock__dot" aria-hidden="true"></i><span data-clock-text>San Jose, CA</span><span class="clock__hint" data-clock-hint></span></span></li></ul></div>
+  </div>
+  <p class="foot__big" aria-hidden="true">Mohamed <span class="serif">Azouz</span></p>
+  <div class="foot__base mono">
+    <span>© 2026 Mohamed Azouz</span>
+    <span>Company logos belong to their owners and are shown to identify past employers.</span>
+    <span>Product images: <a href="https://www.archer.com/midnight" target="_blank" rel="noopener">Archer</a>, <a href="https://www.skyryse.com/skyryse-one" target="_blank" rel="noopener">Skyryse</a>, <a href="https://www.aboutamazon.com/news/operations/mk30-drone-amazon-delivery-packages" target="_blank" rel="noopener">Amazon</a>, <a href="https://www.safran-group.com/" target="_blank" rel="noopener">Safran</a></span>
+    <span>Photos: U.S. Air Force (public domain); <a href="https://commons.wikimedia.org/wiki/File:Bombardier_Global_7500_CS-ESS_BWI_MD1.jpg" target="_blank" rel="noopener">Acroterion</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+    <a href="#main">Back to top</a>
+  </div>
+</footer>
+<script src="../config.js" defer></script>
+<script src="../assets/vendor/gsap/gsap.min.js" defer></script>
+<script src="../assets/vendor/gsap/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/gsap/SplitText.min.js" defer></script>
+<script src="../assets/vendor/lenis/lenis.min.js" defer></script>
+<script src="../assets/js/main.js" defer></script>
+</body>
+</html>
