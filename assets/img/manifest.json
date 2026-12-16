@@ -534,5 +534,21 @@
    480,
    1024
   ]
+ },
+ "is-replay-anim": {
+  "w": 1024,
+  "h": 416,
+  "widths": [
+   1024
+  ],
+  "anim": "is-replay-anim.gif"
+ },
+ "is-stuck-anim": {
+  "w": 1024,
+  "h": 416,
+  "widths": [
+   1024
+  ],
+  "anim": "is-stuck-anim.gif"
  }
 }
