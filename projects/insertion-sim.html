@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Insertion Sim | Mohamed Azouz</title>
-<meta name="description" content="A simulation test bench for a robot arm that pushes a plug into a moving socket, plus a two-arm cell that swaps a drone&#x27;s battery with a live dashboard. The robot software, written in Rust, runs against MuJoCo physics and simulated hardware, and every run is deterministic, recorded and checked automatically in CI.">
+<meta name="description" content="A simulation test bench for a robot arm that pushes a plug into a moving socket, plus a two-arm cell that swaps a drone&#x27;s battery with a live dashboard and a cell that places fine threads into tissue moving with the heartbeat. The robot software, written in Rust, runs against MuJoCo physics and realistic simulated joint drives, and every run is deterministic, recorded and checked automatically in CI.">
 <meta name="author" content="Mohamed Azouz">
 <meta name="theme-color" content="#0b0e11">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Insertion Sim | Mohamed Azouz">
-<meta property="og:description" content="A simulation test bench for a robot arm that pushes a plug into a moving socket, plus a two-arm cell that swaps a drone&#x27;s battery with a live dashboard. The robot software, written in Rust, runs against MuJoCo physics and simulated hardware, and every run is deterministic, recorded and checked automatically in CI.">
+<meta property="og:description" content="A simulation test bench for a robot arm that pushes a plug into a moving socket, plus a two-arm cell that swaps a drone&#x27;s battery with a live dashboard and a cell that places fine threads into tissue moving with the heartbeat. The robot software, written in Rust, runs against MuJoCo physics and realistic simulated joint drives, and every run is deterministic, recorded and checked automatically in CI.">
 <meta property="og:image" content="https://azouz2k21.github.io/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -71,8 +71,8 @@ setTimeout(function(){if(!window.__siteReady){c.remove('motion','show-preloader'
   <div class="prose"><div class="prose" data-reveal>
 <ul>
 <li><strong>The robot program</strong> (Rust, tokio) runs the insertion: approach, align, push with force control, then hold. It reaches hardware only through a hardware abstraction layer, the same interface a real driver would give it.</li>
-<li><strong>The simulator</strong> plays the hardware: MuJoCo physics called from Rust, plus models of the encoders, the motor drives with their torque limits, the wrist force sensor and the camera that tracks the socket.</li>
-<li><strong>Lockstep over gRPC.</strong> Every 2 ms the robot sends one command and the simulator answers with one frame of sensor data. The simulator owns the clock, so each run is repeatable and about ten times faster than real time.</li>
+<li><strong>The simulator</strong> plays the hardware: MuJoCo physics called from Rust, plus models of the encoders, the joint drives (a motor with its current loop behind a flexible gearbox, with friction and command delay), the wrist force sensor and the camera that tracks the socket.</li>
+<li><strong>Lockstep over gRPC.</strong> Every 2 ms the robot sends one command and the simulator answers with one frame of sensor data. The simulator owns the clock, so each run is repeatable and about eight times faster than real time.</li>
 <li><strong>Motion.</strong> Each cycle the robot turns the wanted motion of the plug tip into six joint speeds with the arm's Jacobian, and each simulated drive runs its own speed loop.</li>
 </ul>
 </div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-replay-anim.gif" data-cap="One insertion: the simulated cell beside its telemetry, with the push force against its limit, the depth to the seat, the tracking error and the controller state." aria-label="Enlarge picture: A robot arm inserting a payload beside charts of force, depth, tracking error and controller state"><img src="../assets/img/is-replay-anim.gif" width="1024" height="416" alt="A robot arm inserting a payload beside charts of force, depth, tracking error and controller state" loading="lazy" decoding="async" ></button><figcaption class="mono">One insertion: the simulated cell beside its telemetry, with the push force against its limit, the depth to the seat, the tracking error and the controller state.</figcaption></figure></div>
@@ -90,10 +90,10 @@ setTimeout(function(){if(!window.__siteReady){c.remove('motion','show-preloader'
 </section>
 <section class="p-sec" aria-labelledby="s3">
   <div class="p-sec__label"><p class="mono muted">04 · Results</p><h2 class="h3" id="s3">2,000 runs, all passing</h2></div>
-  <div class="prose"><div class="kpis" data-reveal><div class="kpi"><b>2,000 / 2,000</b><span>runs pass: 10 scenarios, 200 seeds each</span></div><div class="kpi"><b>0.11 mm</b><span>median final position error over 200 nominal insertions</span></div><div class="kpi"><b>0 to 50 ms</b><span>median time to detect each of the six faults</span></div><div class="kpi"><b>9.8×</b><span>faster than real time per run</span></div></div><div class="table-scroll" data-reveal><table class="table"><thead><tr><th scope="col">Nominal insertion, 200 seeds</th><th scope="col">Median</th><th scope="col">p95</th><th scope="col">Max</th><th scope="col">Limit</th></tr></thead><tbody><tr><td>Peak push (N)</td><td>41.0</td><td>49.9</td><td>54.9</td><td>136</td></tr><tr><td>Insertion time (s)</td><td>4.67</td><td>4.74</td><td>4.76</td><td>7.5</td></tr><tr><td>Final position error (mm)</td><td>0.11</td><td>0.29</td><td>0.43</td><td>0.5</td></tr><tr><td>Misalignment (deg)</td><td>0.007</td><td>0.018</td><td>0.023</td><td>1</td></tr><tr><td>Tracking error RMS (mm)</td><td>0.17</td><td>0.19</td><td>0.21</td><td>1</td></tr><tr><td>Pull on the seated plug (N)</td><td>4.1</td><td>7.9</td><td>9.9</td><td>15</td></tr></tbody></table></div><div class="prose" data-reveal>
+  <div class="prose"><div class="kpis" data-reveal><div class="kpi"><b>2,000 / 2,000</b><span>runs pass: 10 scenarios, 200 seeds each</span></div><div class="kpi"><b>0.12 mm</b><span>median final position error over 200 nominal insertions</span></div><div class="kpi"><b>0 to 50 ms</b><span>median time to detect each of the six faults</span></div><div class="kpi"><b>8.0×</b><span>faster than real time per run</span></div></div><div class="table-scroll" data-reveal><table class="table"><thead><tr><th scope="col">Nominal insertion, 200 seeds</th><th scope="col">Median</th><th scope="col">p95</th><th scope="col">Max</th><th scope="col">Limit</th></tr></thead><tbody><tr><td>Peak push (N)</td><td>38.4</td><td>43.0</td><td>45.3</td><td>136</td></tr><tr><td>Insertion time (s)</td><td>4.63</td><td>4.68</td><td>4.70</td><td>7.5</td></tr><tr><td>Final position error (mm)</td><td>0.12</td><td>0.31</td><td>0.48</td><td>0.5</td></tr><tr><td>Misalignment (deg)</td><td>0.009</td><td>0.024</td><td>0.033</td><td>1</td></tr><tr><td>Tracking error RMS (mm)</td><td>0.19</td><td>0.22</td><td>0.24</td><td>1</td></tr><tr><td>Pull on the seated plug (N)</td><td>4.8</td><td>7.7</td><td>10.8</td><td>15</td></tr><tr><td>Final side load (N)</td><td>3.4</td><td>7.8</td><td>10.1</td><td>40</td></tr></tbody></table></div><div class="prose" data-reveal>
 <ul>
-<li>CI on every push takes about two and a half minutes on Linux and Windows, and the full 2,000-run sweep runs every night.</li>
-<li>Two runs of the same scenario are identical bit for bit on the same build and platform. Between Linux and Windows the largest difference in any metric is 0.00001 mm.</li>
+<li>CI on every push takes about five minutes on Linux and Windows, and the full 2,000-run sweep runs every night.</li>
+<li>Two runs of the same scenario are identical bit for bit on the same build and platform. Linux and Windows results are compared in CI within stated tolerances.</li>
 </ul>
 </div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-sweep-1200.webp" data-cap="Every run of the sweep as a dot, with each limit in red. The fault runs end far from the seat on purpose: they stop safely before seating." aria-label="Enlarge picture: Six scatter charts of push, insertion time, position error, misalignment and tracking error for ten scenarios, all under their limits"><img src="../assets/img/is-sweep-960.webp" srcset="../assets/img/is-sweep-480.webp 480w, ../assets/img/is-sweep-960.webp 960w, ../assets/img/is-sweep-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 60vw" width="1200" height="600" alt="Six scatter charts of push, insertion time, position error, misalignment and tracking error for ten scenarios, all under their limits" loading="lazy" decoding="async" ></button><figcaption class="mono">Every run of the sweep as a dot, with each limit in red. The fault runs end far from the seat on purpose: they stop safely before seating.</figcaption></figure></div>
 </section>
@@ -108,7 +108,31 @@ setTimeout(function(){if(!window.__siteReady){c.remove('motion','show-preloader'
 </div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-seated-pull-1116.webp" data-cap="Before and after the sensor fix: the true force on the plug, what the wrist sensor felt, and the plug&#x27;s speed and position against the seat." aria-label="Enlarge picture: Line charts comparing force, sensor reading, speed and depth before and after the fix"><img src="../assets/img/is-seated-pull-1116.webp" srcset="../assets/img/is-seated-pull-480.webp 480w, ../assets/img/is-seated-pull-1116.webp 1116w" sizes="(max-width: 820px) 100vw, 60vw" width="1116" height="720" alt="Line charts comparing force, sensor reading, speed and depth before and after the fix" loading="lazy" decoding="async" ></button><figcaption class="mono">Before and after the sensor fix: the true force on the plug, what the wrist sensor felt, and the plug&#x27;s speed and position against the seat.</figcaption></figure></div>
 </section>
 <section class="p-sec" aria-labelledby="s5">
-  <div class="p-sec__label"><p class="mono muted">06 · Extension</p><h2 class="h3" id="s5">Two arms swap a drone&#x27;s battery</h2></div>
+  <div class="p-sec__label"><p class="mono muted">06 · Higher fidelity</p><h2 class="h3" id="s5">A more realistic arm found seven more problems</h2></div>
+  <div class="prose"><div class="prose" data-reveal>
+<p>The first model drove each joint with an ideal speed loop straight onto a rigid joint. The default model now treats each joint as a motor with its current loop and voltage limit, behind a flexible gearbox with friction, with the drive's own fast loops on a motor encoder and each command arriving 0.5 to 1.0 ms late. The simple model is kept, and it still repeats its old runs bit for bit.</p>
+<ul>
+<li><strong>The arm rang.</strong> Gains tuned for a rigid arm left its first modes almost undamped: it rang at 6 to 7 Hz and tracking reached 2.77 mm against a 2 mm limit. The gains are now placed on a two-mass model.</li>
+<li><strong>A lurch after a torque limit.</strong> When a limit lifted, the stored error made the arm jump, and 53 of 200 runs did not end at rest. The drive now follows the motor while the torque saturates.</li>
+<li><strong>Two robot-software fixes.</strong> Braking the tool on the flexible arm looked like 21 N of contact in free space, and a stuck joint was sometimes reported as a torque limit. Both checks were changed, and every injected fault is still caught.</li>
+<li>After seven fixes, 2,000 of 2,000 runs pass again. Every new value is an assumption, written down with its reason.</li>
+</ul>
+</div></div>
+</section>
+<section class="p-sec" aria-labelledby="s6">
+  <div class="p-sec__label"><p class="mono muted">07 · Needle cell</p><h2 class="h3" id="s6">Threads into tissue that moves with the heartbeat</h2></div>
+  <div class="prose"><div class="prose" data-reveal>
+<p>A third cell places flexible threads, one at a time on a 40 µm needle, into a 4 by 4 mm patch of soft tissue. The surface moves with the heartbeat and breathing, up to 150 and 300 µm, and each thread must reach a planned depth of 400 to 800 µm clear of surface vessels.</p>
+<ul>
+<li><strong>Seeing late, acting on time.</strong> The depth sensor reads 250 times a second but 12 ms late. The robot learns the motion for 6 s, then a Kalman filter predicts the surface 3.5 ms ahead and the needle waits for a quiet phase of the beat.</li>
+<li><strong>Prediction matters.</strong> Over 200 runs, 197 pass with prediction and none without any motion compensation, where depth errors reach 183 µm.</li>
+<li><strong>Eight faults,</strong> from a sensor dropout to a needle stuck in tissue: every run ends with the needle out and the right fault named.</li>
+<li><strong>Fitting the model to logs.</strong> A tool fits the motion and tissue model to a robot's own log. It has been run only against a simulated bench with hidden values.</li>
+</ul>
+</div><figure class="fig fig--plate" style="--nat:640px" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-thread-anim.gif" data-cap="One needle run: the tissue (red), the predicted surface (dashed) and the needle, with an inset at its tip. Shown slower than real time." aria-label="Enlarge picture: A side view of a needle above a moving red tissue surface, with an inset at the needle tip"><img src="../assets/img/is-thread-anim.gif" width="640" height="336" alt="A side view of a needle above a moving red tissue surface, with an inset at the needle tip" loading="lazy" decoding="async" ></button><figcaption class="mono">One needle run: the tissue (red), the predicted surface (dashed) and the needle, with an inset at its tip. Shown slower than real time.</figcaption></figure></div>
+</section>
+<section class="p-sec" aria-labelledby="s7">
+  <div class="p-sec__label"><p class="mono muted">08 · Extension</p><h2 class="h3" id="s7">Two arms swap a drone&#x27;s battery</h2></div>
   <div class="prose"><div class="prose" data-reveal>
 <p>A second cell reuses the same drive model and Jacobian kinematics with two arms and a small quadcopter:</p>
 <ul>
@@ -117,20 +141,20 @@ setTimeout(function(){if(!window.__siteReady){c.remove('motion','show-preloader'
 <li>Arm B takes the charged battery and slides it in until the button ticks back into its notch.</li>
 <li>Arm A sets the drone on the pad and it takes off.</li>
 </ul>
-<p>All eight steps finish in 107 s of simulated time, about 19 times faster than real time. Every run is checked against limits on button force, force on the drone, tracking error, arm collisions and drops, and two runs of the same seed are identical.</p>
+<p>In the realistic model only the friction of the rubber pads holds the drone or a battery, the latch is a sprung button that snaps into a notch, and a battery charges only while it presses the charger's contacts. All eight steps finish in 104 s of simulated time. Every run is checked against limits on button force, force on the drone, tracking error, arm collisions and drops; 200 of 200 seeds pass, and two runs of the same seed are identical.</p>
 </div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-swap-anim.gif" data-cap="The whole swap. The inset follows the latch button: pressed to free the depleted battery, then the tick as the charged one latches." aria-label="Enlarge picture: Two robot arms swapping a drone&#x27;s battery beside a panel of steps, button travel, battery charge and checks"><img src="../assets/img/is-swap-anim.gif" width="960" height="544" alt="Two robot arms swapping a drone&#x27;s battery beside a panel of steps, button travel, battery charge and checks" loading="lazy" decoding="async" ></button><figcaption class="mono">The whole swap. The inset follows the latch button: pressed to free the depleted battery, then the tick as the charged one latches.</figcaption></figure></div>
 </section>
-<section class="p-sec" aria-labelledby="s6">
-  <div class="p-sec__label"><p class="mono muted">07 · Live dashboard</p><h2 class="h3" id="s6">Change the cell while it runs</h2></div>
+<section class="p-sec" aria-labelledby="s8">
+  <div class="p-sec__label"><p class="mono muted">09 · Live dashboard</p><h2 class="h3" id="s8">Change the cell while it runs</h2></div>
   <div class="prose"><div class="prose" data-reveal>
 <p>A browser dashboard runs the swap live: the 3D view, both arms' joint torques, tracking errors, forces, button travel and battery charge as scrolling charts against their limits, plus the checks and an event log. Sliders change speed, grip force, press depth and insertion speed during the run, and switches inject faults: a stuck joint, a stuck latch or a slipping grip. A press too shallow to free the latch, for example, ends in a safe stop that names the cause.</p>
 </div><figure class="fig" data-reveal><button class="fig__btn" type="button" data-lb="../assets/img/is-dashboard-1600.webp" data-cap="The live dashboard during the battery removal: the button is pressed 3.9 mm and the latch is open." aria-label="Enlarge picture: A dashboard with a 3D view of two robot arms, telemetry charts, a checks table, an event log and parameter sliders"><img src="../assets/img/is-dashboard-960.webp" srcset="../assets/img/is-dashboard-480.webp 480w, ../assets/img/is-dashboard-960.webp 960w, ../assets/img/is-dashboard-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 60vw" width="1920" height="1080" alt="A dashboard with a 3D view of two robot arms, telemetry charts, a checks table, an event log and parameter sliders" loading="lazy" decoding="async" ></button><figcaption class="mono">The live dashboard during the battery removal: the button is pressed 3.9 mm and the latch is open.</figcaption></figure></div>
 </section>
-<section class="p-sec" aria-labelledby="s7">
-  <div class="p-sec__label"><p class="mono muted">08 · Limits</p><h2 class="h3" id="s7">What it does not show</h2></div>
+<section class="p-sec" aria-labelledby="s9">
+  <div class="p-sec__label"><p class="mono muted">10 · Limits</p><h2 class="h3" id="s9">What it does not show</h2></div>
   <div class="prose"><div class="prose" data-reveal>
 <ul>
-<li>The model is not validated against a real robot: friction, contact stiffness and sensor noise are assumptions, varied between runs.</li>
+<li>The model is not validated against a real robot: friction, gearbox stiffness, motor constants, contact stiffness and sensor noise are assumptions.</li>
 <li>Lockstep hides real timing jitter; delays are modelled as faults instead.</li>
 <li>gRPC carries the same contents as a real fieldbus, but not its timing or protocol.</li>
 <li>An arm that stops impaired or braked inside the moving socket still sees high side loads. A compliant safe stop is the next step.</li>

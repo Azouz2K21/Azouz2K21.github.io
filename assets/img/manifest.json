@@ -576,5 +576,13 @@
    960
   ],
   "anim": "is-swap-anim.gif"
+ },
+ "is-thread-anim": {
+  "w": 640,
+  "h": 336,
+  "widths": [
+   640
+  ],
+  "anim": "is-thread-anim.gif"
  }
 }
