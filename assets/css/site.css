@@ -824,3 +824,28 @@ body[data-theme="light"] .btn--solid { color: #fff; }
 .xp__slide--paper { background: #06080a; padding: 11% 5% 15%; }
 .xp__slide--paper::after { display: none; }
 .xp__slide--paper svg { border-radius: 3px; }
+
+/* ---------- news posts ---------- */
+.is-post .p-title { font-size: clamp(40px, 7.4vw, 128px); line-height: 0.95; max-width: 11em; }
+.is-post .p-sec .prose { max-width: 60em; }
+.is-post .p-sec .prose > .prose { max-width: 40em; }
+.vid { width: 100%; height: auto; display: block; border-radius: 6px; background: var(--panel); border: 1px solid var(--line); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+.pair .fig { align-content: start; }
+.pair .fig__btn { aspect-ratio: 5 / 4; }
+.pair .fig__btn img, .bug .fig__btn img { width: 100%; height: 100%; object-fit: cover; }
+.embed { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; overflow: hidden; background: #97a4b4; border: 1px solid var(--line); }
+.embed > img { width: 100%; height: 100%; object-fit: cover; }
+.embed > .btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-decoration: none; color: #0b0e11; }
+.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.bug { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(18px, 3vw, 44px); align-items: start; padding-block: clamp(22px, 3vw, 40px); border-top: 1px solid var(--line); }
+.bug .fig { margin: 0; }
+.bug .fig__btn { aspect-ratio: 5 / 4; }
+.bug__txt { display: grid; gap: 14px; }
+.bug dl { display: grid; gap: 12px; }
+.bug dt { color: var(--accent); margin-bottom: 2px; }
+@media (max-width: 700px) { .bug, .pair { grid-template-columns: minmax(0, 1fr); } .embed { aspect-ratio: 3 / 4; } }
+.is-post .p-title { line-height: 1.06; }
+.is-post .fig figcaption { font-family: inherit; font-size: 14.5px; letter-spacing: 0; text-transform: none; line-height: 1.45; }
+.is-post .p-cover figcaption { left: 0; right: 0; bottom: 0; padding: 12px 16px; background: rgba(11, 14, 17, 0.82); text-shadow: none; }
+.embed > .btn { white-space: nowrap; }

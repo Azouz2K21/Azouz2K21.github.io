@@ -628,6 +628,22 @@
     dlg.addEventListener('close', function () { if (lenis) lenis.start(); btns[idx].focus(); });
   }
 
+  /* ---------------- 3D pages in news posts: loaded only when asked for ---------------- */
+  function initEmbeds() {
+    $$('[data-embed-btn]').forEach(function (b) {
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        var box = b.parentNode, f = d.createElement('iframe');
+        f.src = box.getAttribute('data-embed');
+        f.title = box.getAttribute('data-title');
+        box.setAttribute('data-lenis-prevent', '');
+        box.appendChild(f);
+        b.remove();
+        f.focus();
+      });
+    });
+  }
+
   /* ---------------- start ---------------- */
   initClock();
   initLenis();
@@ -635,6 +651,7 @@
   initNav(); initDropdowns();
   initBooking();
   initLightbox();
+  initEmbeds();
   initBackgrounds();
   initHud();
   if (motion) {
