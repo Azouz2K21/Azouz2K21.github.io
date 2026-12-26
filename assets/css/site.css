@@ -842,8 +842,10 @@ body[data-theme="light"] .btn--solid { color: #fff; }
 .bug .fig { margin: 0; }
 .bug .fig__btn { aspect-ratio: 5 / 4; }
 .bug__txt { display: grid; gap: 14px; }
-.bug dl { display: grid; gap: 12px; }
-.bug dt { color: var(--accent); margin-bottom: 2px; }
+.bug__txt p + p { margin-top: 0; }
+.p-film { margin-block: 0 clamp(10px, 2vw, 30px); display: grid; gap: 12px; }
+.p-film .vid { aspect-ratio: 16 / 9; object-fit: cover; }
+.p-film figcaption { color: var(--muted); }
 @media (max-width: 700px) { .bug, .pair { grid-template-columns: minmax(0, 1fr); } .embed { aspect-ratio: 3 / 4; } }
 .is-post .p-title { line-height: 1.06; }
 .is-post .fig figcaption { font-family: inherit; font-size: 14.5px; letter-spacing: 0; text-transform: none; line-height: 1.45; }
